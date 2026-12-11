@@ -34,7 +34,7 @@ import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
-import org.kohsuke.stapler.StaplerRequest;
+import org.kohsuke.stapler.StaplerRequest2;
 import org.kohsuke.stapler.export.Exported;
 
 import edu.umd.cs.findbugs.annotations.CheckForNull;
@@ -327,7 +327,7 @@ public class EditableChoiceParameterDefinition extends SimpleParameterDefinition
      * @throws IllegalArgumentException The value is not in choices when restricted.
      */
     @Override
-    public ParameterValue createValue(final StaplerRequest request, final JSONObject jo)
+    public ParameterValue createValue(final StaplerRequest2 request, final JSONObject jo)
             throws IllegalArgumentException {
         final StringParameterValue value = request.bindJSON(StringParameterValue.class, jo);
         value.setDescription(getDescription());
