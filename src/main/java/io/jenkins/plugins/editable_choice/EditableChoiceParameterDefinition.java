@@ -27,7 +27,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.apache.commons.lang.StringUtils;
 import org.jenkinsci.Symbol;
 import org.kohsuke.accmod.Restricted;
 import org.kohsuke.accmod.restrictions.NoExternalUse;
@@ -105,7 +104,7 @@ public class EditableChoiceParameterDefinition extends SimpleParameterDefinition
     @NonNull
     public static List<String> choicesFromText(@NonNull final String text) {
         final List<String> stringList = Arrays.asList(text.split("\\r?\\n", -1));
-        if (stringList.isEmpty() || !StringUtils.isEmpty(stringList.get(stringList.size() - 1))) {
+        if (stringList.isEmpty() || Util.fixEmpty(stringList.get(stringList.size() - 1)) != null) {
             return stringList;
         }
 
